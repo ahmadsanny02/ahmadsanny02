@@ -2,7 +2,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg" />
-  <img alt="SANNY — Full-Stack Web Developer (West Bandung, Indonesia)" src="./profile/cards/header-dark.svg" width="100%" />
+  <img alt="ahmadsanny.dev — Full-Stack Web Developer (West Bandung, Indonesia)" src="./profile/cards/header-dark.svg" width="100%" />
 </picture>
 </p>
 
@@ -10,7 +10,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg" />
-  <img alt="About SANNY — git log" src="./profile/cards/about-dark.svg" width="100%" />
+  <img alt="About ahmadsanny.dev — git log" src="./profile/cards/about-dark.svg" width="100%" />
 </picture>
 </p>
 

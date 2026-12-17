@@ -69,7 +69,8 @@ const PIXEL_FONT = {
   8: ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
   9: ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
   '-': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
-  ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
+  '.': ['00', '00', '00', '00', '00', '11', '11'],
+  ' ': ['000', '000', '000', '000', '000', '000', '000'],
 };
 
 // Custom line/glyph fallback icons (24x24 viewBox) when not in simple-icons
@@ -435,12 +436,13 @@ function sampleBadge(x, y, theme) {
 }
 
 // ============================================================================
-// 1. HEADER CARD (1280 x 420)
+// 1. HEADER CARD (1280 x 320 full-width, or 1280 x 420 with avatar)
 // ============================================================================
 async function renderHeaderCard(config, theme, mode, avatarGrid, fonts) {
+  const hasAvatar = Boolean(avatarGrid);
   const width = 1280;
-  const height = 420;
-  const name = config.shortName.toUpperCase().slice(0, 8);
+  const height = hasAvatar ? 420 : 320;
+  const name = config.shortName.toUpperCase().slice(0, hasAvatar ? 8 : 18);
   const role = config.role;
   const location = config.location;
   const handle = `@${config.username}`;
@@ -448,65 +450,73 @@ async function renderHeaderCard(config, theme, mode, avatarGrid, fonts) {
   const textUsed = `${name}${role}${location}${handle}profile · status: active`;
   const fontCss = await buildFontFaceCss(textUsed, fonts.regular, fonts.bold);
 
-  // Left: 40x40 portrait grid
-  const pSize = 40;
-  const cell = 7;
-  const gap = 1.5;
-  const step = cell + gap;
-  const gridPx = pSize * step - gap; // 338.5
-  const pOriginX = 42;
-  const pOriginY = Math.round((height - gridPx) / 2);
+  let portraitSection = '';
+  if (hasAvatar) {
+    const pSize = 40;
+    const cell = 7;
+    const gap = 1.5;
+    const step = cell + gap;
+    const gridPx = pSize * step - gap;
+    const pOriginX = 42;
+    const pOriginY = Math.round((height - gridPx) / 2);
 
-  // Flip shades in dark mode so light skin = bright cyan, dark hair = deep navy
-  const mapPortraitShade = (lvl) => {
-    if (lvl === 0) return theme.portrait[0];
-    if (mode === 'light') return theme.portrait[lvl];
-    // dark mode: invert 1..6 -> 6..1
-    return theme.portrait[7 - lvl];
-  };
+    const mapPortraitShade = (lvl) => {
+      if (lvl === 0) return theme.portrait[0];
+      if (mode === 'light') return theme.portrait[lvl];
+      return theme.portrait[7 - lvl];
+    };
 
-  let portraitRects = '';
-  for (let y = 0; y < pSize; y++) {
-    for (let x = 0; x < pSize; x++) {
-      const lvl = avatarGrid[y][x];
-      const fill = mapPortraitShade(lvl);
-      const rx = (pOriginX + x * step).toFixed(1);
-      const ry = (pOriginY + y * step).toFixed(1);
-      if (lvl === 0) {
-        portraitRects += `<rect x="${rx}" y="${ry}" width="${cell}" height="${cell}" rx="1.6" fill="${fill}" opacity="0.55"/>`;
-      } else {
-        const wave = ((x + y) / (pSize * 2)).toFixed(3);
-        const delay = (Number(wave) * 1.6).toFixed(2);
-        portraitRects += `<rect class="p-sq" style="animation-delay:${delay}s" x="${rx}" y="${ry}" width="${cell}" height="${cell}" rx="1.6" fill="${fill}"/>`;
+    let portraitRects = '';
+    for (let y = 0; y < pSize; y++) {
+      for (let x = 0; x < pSize; x++) {
+        const lvl = avatarGrid[y][x];
+        const fill = mapPortraitShade(lvl);
+        const rx = (pOriginX + x * step).toFixed(1);
+        const ry = (pOriginY + y * step).toFixed(1);
+        if (lvl === 0) {
+          portraitRects += `<rect x="${rx}" y="${ry}" width="${cell}" height="${cell}" rx="1.6" fill="${fill}" opacity="0.55"/>`;
+        } else {
+          const wave = ((x + y) / (pSize * 2)).toFixed(3);
+          const delay = (Number(wave) * 1.6).toFixed(2);
+          portraitRects += `<rect class="p-sq" style="animation-delay:${delay}s" x="${rx}" y="${ry}" width="${cell}" height="${cell}" rx="1.6" fill="${fill}"/>`;
+        }
       }
     }
+    portraitSection = `<rect x="28" y="28" width="366" height="364" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/><g>${portraitRects}</g>`;
   }
 
-  // Right: 5x7 pixel font name on contribution square grid
+  // Pixel font name on contribution square grid (supports variable glyph widths)
   const letters = name.split('').map((ch) => PIXEL_FONT[ch] || PIXEL_FONT[' ']);
-  const textCols = letters.length * 5 + Math.max(0, letters.length - 1);
-  const gridCols = Math.max(35, textCols + 6);
+  const textCols =
+    letters.reduce((sum, g) => sum + g[0].length, 0) + Math.max(0, letters.length - 1);
+  const gridCols = hasAvatar ? Math.max(35, textCols + 6) : textCols + 6;
   const gridRows = 11;
   const padLeft = Math.floor((gridCols - textCols) / 2);
   const padTop = Math.floor((gridRows - 7) / 2);
 
   const nameMask = Array.from({ length: gridRows }, () => Array(gridCols).fill(false));
-  letters.forEach((glyph, li) => {
-    const colStart = padLeft + li * 6;
+  let cursorCol = padLeft;
+  letters.forEach((glyph) => {
+    const gw = glyph[0].length;
     for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < 5; c++) {
+      for (let c = 0; c < gw; c++) {
         if (glyph[r][c] === '1') {
-          nameMask[padTop + r][colStart + c] = true;
+          nameMask[padTop + r][cursorCol + c] = true;
         }
       }
     }
+    cursorCol += gw + 1;
   });
 
-  const nOriginX = 434;
-  const nOriginY = 58;
-  const nCell = 18;
-  const nGap = 4.5;
-  const nStep = nCell + nGap;
+  const availW = hasAvatar ? width - 434 - 42 : width - 72;
+  const nStep = hasAvatar ? 22.5 : Math.min(22.5, availW / gridCols);
+  const nGap = hasAvatar ? 4.5 : Math.max(2.6, Number((nStep * 0.22).toFixed(2)));
+  const nCell = Number((nStep - nGap).toFixed(2));
+  const nRadius = Math.max(2.5, Number((nCell * 0.22).toFixed(2)));
+  const totalGridW = gridCols * nStep - nGap;
+  const totalGridH = gridRows * nStep - nGap;
+  const nOriginX = hasAvatar ? 434 : Number(((width - totalGridW) / 2).toFixed(1));
+  const nOriginY = hasAvatar ? 58 : 42;
   const rand = seededRand(90210);
 
   let nameGridRects = '';
@@ -522,12 +532,12 @@ async function renderHeaderCard(config, theme, mode, avatarGrid, fonts) {
         const colRatio = c / gridCols;
         const delay = (0.35 + colRatio * 1.35).toFixed(2);
         const sweepDelay = (2.1 + colRatio * 0.9).toFixed(2);
-        nameGridRects += `<rect x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="4" fill="${baseFill}"/>`;
-        nameGridRects += `<rect class="n-lit" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="4" fill="${theme.squares[4]}"/>`;
-        nameGridRects += `<rect class="n-sweep" style="animation-delay:${sweepDelay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="4" fill="${theme.accentBright}"/>`;
+        nameGridRects += `<rect x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="${nRadius}" fill="${baseFill}"/>`;
+        nameGridRects += `<rect class="n-lit" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="${nRadius}" fill="${theme.squares[4]}"/>`;
+        nameGridRects += `<rect class="n-sweep" style="animation-delay:${sweepDelay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="${nRadius}" fill="${theme.accentBright}"/>`;
       } else {
-        const bgDelay = ((c * 0.03 + r * 0.04)).toFixed(2);
-        nameGridRects += `<rect class="n-bg" style="animation-delay:${bgDelay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="4" fill="${baseFill}"/>`;
+        const bgDelay = ((c * 0.015 + r * 0.04)).toFixed(2);
+        nameGridRects += `<rect class="n-bg" style="animation-delay:${bgDelay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="${nRadius}" fill="${baseFill}"/>`;
       }
     }
   }
@@ -581,15 +591,23 @@ async function renderHeaderCard(config, theme, mode, avatarGrid, fonts) {
     }
   `;
 
+  const roleY = hasAvatar ? 338 : Math.round(nOriginY + totalGridH + 52);
+  const locY = roleY + 36;
+  const metaSection = hasAvatar
+    ? `<g class="meta-row">
+        <text x="434" y="${roleY}" font-size="22" font-weight="700" fill="${theme.text}">${escapeXml(role)}</text>
+        <circle cx="441" cy="${locY - 5}" r="4.5" fill="${theme.accent}"/>
+        <text x="456" y="${locY}" font-size="15.5" fill="${theme.secondary}">${escapeXml(location)}  ·  ${escapeXml(handle)}</text>
+      </g>`
+    : `<g class="meta-row">
+        <text x="${width / 2}" y="${roleY}" text-anchor="middle" font-size="23" font-weight="700" fill="${theme.text}">${escapeXml(role)}</text>
+        <text x="${width / 2}" y="${locY}" text-anchor="middle" font-size="15.5" fill="${theme.secondary}">${escapeXml(location)}  ·  ${escapeXml(handle)}</text>
+      </g>`;
+
   const body = `
-    <rect x="28" y="28" width="366" height="364" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
-    <g>${portraitRects}</g>
+    ${portraitSection}
     <g>${nameGridRects}</g>
-    <g class="meta-row">
-      <text x="434" y="338" font-size="22" font-weight="700" fill="${theme.text}">${escapeXml(role)}</text>
-      <circle cx="441" cy="370" r="4.5" fill="${theme.accent}"/>
-      <text x="456" y="375" font-size="15.5" fill="${theme.secondary}">${escapeXml(location)}  ·  ${escapeXml(handle)}</text>
-    </g>
+    ${metaSection}
   `;
 
   return wrapSvg({
@@ -1407,7 +1425,7 @@ async function main() {
     console.log('No profile/data/github.json found — rendering with sample data.');
   }
 
-  const avatarGrid = await processAvatarGrid(config.avatar);
+  const avatarGrid = config.avatar?.path ? await processAvatarGrid(config.avatar) : null;
   await fs.mkdir(CARDS_DIR, { recursive: true });
 
   const tasks = [];

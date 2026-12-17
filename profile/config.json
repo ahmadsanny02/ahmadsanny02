@@ -1,19 +1,8 @@
 {
   "username": "ahmadsanny02",
-  "shortName": "SANNY",
+  "shortName": "ahmadsanny.dev",
   "role": "Full-Stack Web Developer",
   "location": "West Bandung, Indonesia",
-  "avatar": {
-    "path": "profile/avatar.jpg",
-    "crop": {
-      "top": 0.14,
-      "left": 0.24,
-      "width": 0.50,
-      "height": 0.50
-    },
-    "bgDistThreshold": 14,
-    "gamma": 1.0
-  },
   "about": [
     {
       "date": "today",
