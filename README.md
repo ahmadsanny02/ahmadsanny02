@@ -1,46 +1,125 @@
-![Header](./header.png)
-
-### 👨‍💻 About Me
-
-- 🔭 I’m a passionate **Frontend Developer** who loves building user-friendly and responsive web applications.
-- 🌱 Currently exploring and sharpening my skills in modern web technologies and full-stack development.
-- 💼 I am highly open to **full-time opportunities, freelance projects, and open-source collaborations**.
-
-### 💻 Technologies and Tools
-
-<div style="display: flex; gap:1em; flex-wrap:wrap; justify-content:center;" data-importer="techs">
-  <img src="https://skillicons.dev/icons?i=html" height="60" alt="html5 logo"  />
-  <img src="https://skillicons.dev/icons?i=css" height="60" alt="css logo"  />
-  <img src="https://skillicons.dev/icons?i=js" height="60" alt="javascript logo"  />
-  <img src="https://skillicons.dev/icons?i=react" height="60" alt="react logo"  />
-  <img src="https://skillicons.dev/icons?i=nextjs" height="60" alt="nextjs logo"  />
-  <img src="https://skillicons.dev/icons?i=nodejs" height="60" alt="nodejs logo"  />
-  <img src="https://skillicons.dev/icons?i=express" height="60" alt="express logo"  />
-  <img src="https://skillicons.dev/icons?i=php" height="60" alt="php logo"  />
-  <img src="https://skillicons.dev/icons?i=laravel" height="60" alt="laravel logo"  />
-  <img src="https://skillicons.dev/icons?i=py" height="60" alt="python logo"  />
-  <img src="https://skillicons.dev/icons?i=tailwind" height="60" alt="tailwindcss logo"  />
-  <img src="https://skillicons.dev/icons?i=bootstrap" height="60" alt="bootstrap logo"  />
-  <img src="https://skillicons.dev/icons?i=materialui" height="60" alt="materialui logo"  />
-  <img src="https://skillicons.dev/icons?i=mysql" height="60" alt="mysql logo"  />
-  <img src="https://skillicons.dev/icons?i=mongodb" height="60" alt="mongodb logo"  />
-  <img src="https://skillicons.dev/icons?i=supabase" height="60" alt="supabase logo"  />
-  <img src="https://skillicons.dev/icons?i=git" height="60" alt="git logo"  />
-  <img src="https://skillicons.dev/icons?i=linux" height="60" alt="linux logo"  />
-  <img src="https://skillicons.dev/icons?i=postman" height="60" alt="postman logo"  />
-  <img src="https://skillicons.dev/icons?i=vite" height="60" alt="vite logo"  />
-  <img src="https://skillicons.dev/icons?i=sequelize" height="60" alt="sequelize logo"  />
-</div>
-
-###
-
-### 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/ahmadsanny02) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/ahmadsanny02) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:ahmadsanijabarulloh.02@gmail.com) 
-
-###
-
+<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ahmadsanny02/ahmadsanny02/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ahmadsanny02/ahmadsanny02/output/pacman-contribution-graph.svg">
-  <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/ahmadsanny02/ahmadsanny02/output/pacman-contribution-graph.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg" />
+  <img alt="SANNY — Full-Stack Web Developer (West Bandung, Indonesia)" src="./profile/cards/header-dark.svg" width="100%" />
 </picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg" />
+  <img alt="About SANNY — git log" src="./profile/cards/about-dark.svg" width="100%" />
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg" />
+  <img alt="Tech Stack — TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, Node.js, Express, PHP, Laravel, Python, MySQL, MongoDB, Supabase, Git, Linux" src="./profile/cards/stack-dark.svg" width="100%" />
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg" />
+  <img alt="GitHub Stats for ahmadsanny02" src="./profile/cards/stats-dark.svg" width="49%" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg" />
+  <img alt="Top Languages for ahmadsanny02" src="./profile/cards/languages-dark.svg" width="49%" />
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg" />
+  <img alt="Contribution Graph and Streak for ahmadsanny02" src="./profile/cards/streak-dark.svg" width="100%" />
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-heading-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-heading-light.svg" />
+  <img alt="Featured Projects" src="./profile/cards/projects-heading-dark.svg" width="100%" />
+</picture>
+</p>
+
+<p align="center">
+<a href="https://github.com/ahmadsanny02/peminjaman-alat">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg" />
+  <img alt="peminjaman-alat — Equipment borrowing and inventory management web application." src="./profile/cards/project-1-dark.svg" width="49%" />
+</picture>
+</a>
+<a href="https://github.com/ahmadsanny02/discover-events-mern">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg" />
+  <img alt="discover-events-mern — Full-stack MERN platform for discovering and managing local events." src="./profile/cards/project-2-dark.svg" width="49%" />
+</picture>
+</a>
+</p>
+
+<p align="center">
+<a href="https://github.com/ahmadsanny02/books-marketplace">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg" />
+  <img alt="books-marketplace — Online bookstore and marketplace with catalog browsing and cart flow." src="./profile/cards/project-3-dark.svg" width="49%" />
+</picture>
+</a>
+<a href="https://github.com/ahmadsanny02/finance-app">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg" />
+  <img alt="finance-app — Personal finance tracker for monitoring income, expenses, and budgets." src="./profile/cards/project-4-dark.svg" width="49%" />
+</picture>
+</a>
+</p>
+
+<p align="center">
+<a href="https://ahmadsanny.vercel.app">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg" />
+  <img alt="Portfolio — ahmadsanny.vercel.app" src="./profile/cards/link-1-dark.svg" width="23%" />
+</picture>
+</a>
+<a href="https://linkedin.com/in/ahmadsanny02">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg" />
+  <img alt="LinkedIn — in/ahmadsanny02" src="./profile/cards/link-2-dark.svg" width="23%" />
+</picture>
+</a>
+<a href="https://instagram.com/ahmadsanny02">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg" />
+  <img alt="Instagram — @ahmadsanny02" src="./profile/cards/link-3-dark.svg" width="23%" />
+</picture>
+</a>
+<a href="mailto:ahmadsanijabarulloh.02@gmail.com">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-4-light.svg" />
+  <img alt="Email — Send via Gmail" src="./profile/cards/link-4-dark.svg" width="23%" />
+</picture>
+</a>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.svg" />
+  <img alt="git push origin main — Everything up-to-date" src="./profile/cards/footer-dark.svg" width="100%" />
+</picture>
+</p>

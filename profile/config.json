@@ -1,0 +1,133 @@
+{
+  "username": "ahmadsanny02",
+  "shortName": "SANNY",
+  "role": "Full-Stack Web Developer",
+  "location": "West Bandung, Indonesia",
+  "avatar": {
+    "path": "profile/avatar.jpg",
+    "crop": {
+      "top": 0.14,
+      "left": 0.24,
+      "width": 0.50,
+      "height": 0.50
+    },
+    "bgDistThreshold": 14,
+    "gamma": 1.0
+  },
+  "about": [
+    {
+      "date": "today",
+      "message": "Open for full-time, freelance & open-source"
+    },
+    {
+      "date": "this week",
+      "message": "Sharpening React, Next.js & backend skills"
+    },
+    {
+      "date": "last month",
+      "message": "Built responsive full-stack web apps"
+    },
+    {
+      "date": "2023",
+      "message": "First commit — started web dev journey"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Express", "icon": "express" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Laravel", "icon": "laravel" },
+    { "name": "Python", "icon": "python" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "MongoDB", "icon": "mongodb" },
+    { "name": "Supabase", "icon": "supabase" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Linux", "icon": "linux" }
+  ],
+  "projects": [
+    {
+      "name": "peminjaman-alat",
+      "url": "https://github.com/ahmadsanny02/peminjaman-alat",
+      "description": "Equipment borrowing and inventory management web application.",
+      "language": "JavaScript",
+      "tags": ["CRUD", "Inventory", "Web App"]
+    },
+    {
+      "name": "discover-events-mern",
+      "url": "https://github.com/ahmadsanny02/discover-events-mern",
+      "description": "Full-stack MERN platform for discovering and managing local events.",
+      "language": "TypeScript",
+      "tags": ["MERN", "TypeScript", "Full-Stack"]
+    },
+    {
+      "name": "books-marketplace",
+      "url": "https://github.com/ahmadsanny02/books-marketplace",
+      "description": "Online bookstore and marketplace with catalog browsing and cart flow.",
+      "language": "TypeScript",
+      "tags": ["E-Commerce", "TypeScript", "Web App"]
+    },
+    {
+      "name": "finance-app",
+      "url": "https://github.com/ahmadsanny02/finance-app",
+      "description": "Personal finance tracker for monitoring income, expenses, and budgets.",
+      "language": "TypeScript",
+      "tags": ["Finance", "TypeScript", "Dashboard"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "handle": "ahmadsanny.vercel.app",
+      "url": "https://ahmadsanny.vercel.app",
+      "icon": "globe"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "in/ahmadsanny02",
+      "url": "https://linkedin.com/in/ahmadsanny02",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Instagram",
+      "handle": "@ahmadsanny02",
+      "url": "https://instagram.com/ahmadsanny02",
+      "icon": "instagram"
+    },
+    {
+      "label": "Email",
+      "handle": "Send via Gmail",
+      "url": "mailto:ahmadsanijabarulloh.02@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#F3F8FC",
+      "surface": "#E9F2FA",
+      "border": "#CFE0EE",
+      "text": "#0C1B2A",
+      "secondary": "#546A7E",
+      "accent": "#2563EB",
+      "accentBright": "#1D4ED8",
+      "squares": ["#E2EDF6", "#BAE0FD", "#60B4FA", "#2563EB", "#1D4ED8"],
+      "portrait": ["#E2EDF6", "#CBE4FA", "#93C5FD", "#60A5FA", "#3B82F6", "#2563EB", "#1E3A8A"]
+    },
+    "dark": {
+      "card": "#0A1019",
+      "surface": "#101B2B",
+      "border": "#1A293B",
+      "text": "#F0F6FC",
+      "secondary": "#8B9EB2",
+      "accent": "#38BDF8",
+      "accentBright": "#7DD3FC",
+      "squares": ["#122030", "#123456", "#1D5694", "#2563EB", "#38BDF8"],
+      "portrait": ["#122030", "#132B45", "#17406B", "#1D5694", "#2563EB", "#38BDF8", "#7DD3FC"]
+    }
+  }
+}
