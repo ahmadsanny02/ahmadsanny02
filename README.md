@@ -100,11 +100,11 @@
   <img alt="LinkedIn — in/ahmadsanny02" src="./profile/cards/link-2-dark.svg" width="23%" />
 </picture>
 </a>
-<a href="https://instagram.com/ahmadsanny02">
+<a href="https://instagram.com/ahmadsanny.dev">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg" />
-  <img alt="Instagram — @ahmadsanny02" src="./profile/cards/link-3-dark.svg" width="23%" />
+  <img alt="Instagram — @ahmadsanny.dev" src="./profile/cards/link-3-dark.svg" width="23%" />
 </picture>
 </a>
 <a href="mailto:ahmadsanijabarulloh.02@gmail.com">
