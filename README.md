@@ -97,7 +97,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg" />
-  <img alt="LinkedIn — in/ahmadsanny02" src="./profile/cards/link-2-dark.svg" width="23%" />
+  <img alt="LinkedIn — ahmadsanny02" src="./profile/cards/link-2-dark.svg" width="23%" />
 </picture>
 </a>
 <a href="https://instagram.com/ahmadsanny.dev">
